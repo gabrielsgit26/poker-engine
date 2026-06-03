@@ -1,0 +1,41 @@
+{
+  "name": "@telegram-poker/shared",
+  "version": "0.0.1",
+  "description": "Shared types and Texas Hold'em engine (cards, hand evaluation, NL betting) for Telegram poker apps.",
+  "private": false,
+  "license": "UNLICENSED",
+  "keywords": [
+    "poker",
+    "holdem",
+    "texas-holdem",
+    "telegram",
+    "game-engine",
+    "hand-evaluator"
+  ],
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./poker-engine": {
+      "types": "./dist/poker-engine/index.d.ts",
+      "import": "./dist/poker-engine/index.js",
+      "require": "./dist/poker-engine/index.js",
+      "default": "./dist/poker-engine/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}
