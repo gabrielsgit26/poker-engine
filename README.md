@@ -1,20 +1,19 @@
-# @telegram-poker/shared
+# tg-poker-engine
 
 Shared **TypeScript** types for a Telegram poker product plus a small **Texas Hold’em** engine (deck, hand evaluation, and no-limit betting state machine).
 
 ## Install
 
 ```bash
-npm install @telegram-poker/shared
+npm install tg-poker-engine
 ```
 
 ## Package entry points
 
 | Subpath | Contents |
 |--------|----------|
-| `@telegram-poker/shared` | Domain types (`UserRole`, `TableStatus`, …) and **everything** from `./poker-engine` (re-exported). |
-| `@telegram-poker/shared/poker-engine` | Poker engine only (cards, evaluation, Hold’em). |
-
+| `tg-poker-engine` | Domain types (`UserRole`, `TableStatus`, …) and **everything** from `./tg-poker-engine` (re-exported). |
+| `tg-poker-engine/tg-poker-engine` | Poker engine only (cards, evaluation, Hold’em). |
 Both paths resolve to the same compiled modules under `dist/`.
 
 ## Card notation
@@ -71,7 +70,7 @@ Output is written to `dist/` (CommonJS `require` / `exports`, with `.d.ts` types
 
 1. Set **`name`** in `package.json` to the scoped name you own on npm (or unscope it).
 2. Set **`license`** (default in this repo is `UNLICENSED`; use `MIT` or another SPDX id and add a `LICENSE` file if you open-source it).
-3. Bump **`version`**; run `npm publish --access public` (for scoped packages). `prepublishOnly` runs **`npm run build`** automatically so `dist/` matches sources.
+3. Bump **`version`**, then run **`npm publish`**. Scoped packages default to private on npm; this repo sets **`publishConfig.access` = `"public"`** so a plain `npm publish` is enough (or use `npm publish --access public` once if you remove that field). `prepublishOnly` runs **`npm run build`** automatically so `dist/` matches sources.
 4. The `"files"` field limits the tarball to **`dist/`**; npm still ships **`README.md`** and **`package.json`** automatically.
 
 ## Review notes (correctness & limits)

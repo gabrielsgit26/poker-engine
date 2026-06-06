@@ -1,8 +1,11 @@
 {
-  "name": "@telegram-poker/shared",
+  "name": "tg-poker-engine",
   "version": "0.0.1",
   "description": "Shared types and Texas Hold'em engine (cards, hand evaluation, NL betting) for Telegram poker apps.",
   "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "license": "UNLICENSED",
   "keywords": [
     "poker",
